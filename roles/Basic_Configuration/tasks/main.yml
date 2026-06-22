@@ -1,0 +1,17 @@
+---
+- name: Change Identity Router & DNS
+  community.routeros.config:
+    commands:
+      - /system identity set name={{ identity }}
+      - /ip dns set servers=8.8.8.8
+
+- name: Check Identity Name
+  community.routeros.command:
+    commands:
+      - /system identity print
+      - /ip dns print
+  register: hasil_check
+
+- name: Show Identity Name
+  debug:
+    var: hasil_check.stdout_lines

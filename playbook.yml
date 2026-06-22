@@ -1,0 +1,8 @@
+---
+- name: Setup
+  hosts: Router_Mikrotik
+  gather_facts: false
+  roles:
+    - Basic_Configuration
+    - setup_ether2
+    - routing_ospf

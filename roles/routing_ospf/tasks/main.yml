@@ -1,0 +1,20 @@
+---
+- name: Setup OSPF Router V7
+  community.routeros.command:
+    commands:
+      - /routing ospf instance add name=ospf router-id={{ router_id }} disabled=no
+      - /routing ospf area add name=backbone-area instance=ospf area-id=0.0.0.0
+      - /routing ospf network add area=backbone-area interface=ether1 type=broadcast
+      - /routing ospf network add area=backbone-area interface=ether2 type=broadcast
+
+- name: Check Hasil Setup OSPF
+  community.routeros.command:
+    commands:
+      - /routing ospf instance print
+      - /routing ospf area print
+      - /routing ospf network print
+  register: hasil_setup_ospf
+
+- name: Tampilkan Hasil Setup OSPF
+  debug:
+    var: hasil_setup_ospf.stdout_lines

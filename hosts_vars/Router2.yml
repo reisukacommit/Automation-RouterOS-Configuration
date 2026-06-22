@@ -1,0 +1,11 @@
+---
+ansible_host: 10.10.10.6
+ansible_user: r2
+ansible_password: r2
+ip_address: 30.30.30.1/24
+ip_gateway: 30.30.30.1
+ip_pool: 30.30.30.1-30.30.30.7
+ip_net: 30.30.30.0
+router_id: 2.2.2.2
+router_name: route-2
+identity: R2

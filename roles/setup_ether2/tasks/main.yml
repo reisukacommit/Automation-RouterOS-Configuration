@@ -1,0 +1,26 @@
+---
+- name: Setup Ip Address Ether 2 & DHCP Server 
+  community.routeros.command:
+    commands:
+      - /ip address add address={{ ip_address }} interface=ether2
+      - /ip pool add name=dhcp_ether2 range:{{ ip_pool }}
+      - /ip dhcp-server network add address={{ ip_net }}/24 gateway={{ ip_gateway }} dns-server={{ ip_gateway }},8.8.8.8
+      - /ip dhcp-server add address-pool=dhcp_ether2 disabled=no interface=ether2 name=dhcp_ether2
+  
+- name: setup NAT
+  community.routeros.command:
+    commands:
+      - /ip firewall nat add chain=srcnat action=masquerade out-interface=ether1
+
+- name: Check Hasil
+  community.routeros.command:
+    commands:
+      - /ip address print
+      - /ip pool print
+      - /ip dhcp-server print
+      - /ip firewall nat print
+  register: hasil_setup
+
+- name: Tampilkan Hasil Check
+  debug:
+    var: hasil_setup.stdout_lines
