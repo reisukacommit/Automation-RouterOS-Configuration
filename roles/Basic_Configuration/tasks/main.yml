@@ -1,6 +1,6 @@
 ---
 - name: Change Identity Router & DNS
-  community.routeros.config:
+  community.routeros.command:
     commands:
       - /system identity set name={{ identity }}
       - /ip dns set servers=8.8.8.8
